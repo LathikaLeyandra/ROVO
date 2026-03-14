@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GovReport - Citizen Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Sans+Pro:wght@400;600&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4F6BED",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#1a1c1e",
+                        "gov-neutral": "#64748b",
+                        "gov-border": "#e2e8f0"
+                    },
+                    fontFamily: {
+                        "display": ["IBM Plex Sans", "Inter", "sans-serif"],
+                        "body": ["Source Sans Pro", "sans-serif"],
+                        "data": ["Roboto Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "lg": "2px",
+                        "xl": "4px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+        .data-text {
+            font-family: 'Roboto Mono', monospace;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="bg-white dark:bg-slate-900 border-b border-gov-border dark:border-slate-800 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16 items-center">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">account_balance</span>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white font-display">GovReport</h1>
+</div>
+<nav class="hidden md:flex space-x-6">
+<a class="border-b-2 border-primary text-slate-900 dark:text-white px-1 pt-1 text-sm font-medium" href="#">Dashboard</a>
+<a class="border-b-2 border-transparent text-gov-neutral hover:text-slate-700 dark:hover:text-slate-300 px-1 pt-1 text-sm font-medium transition-colors" href="#">Upload Report</a>
+<a class="border-b-2 border-transparent text-gov-neutral hover:text-slate-700 dark:hover:text-slate-300 px-1 pt-1 text-sm font-medium transition-colors" href="#">My Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 text-gov-neutral hover:text-slate-900 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</button>
+<div class="h-4 w-px bg-gov-border dark:bg-slate-700"></div>
+<button class="text-sm font-medium text-gov-neutral hover:text-red-600 transition-colors">Logout</button>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Page Header -->
+<div class="mb-8">
+<h2 class="text-2xl font-semibold text-slate-900 dark:text-white font-display">Citizen Dashboard</h2>
+<p class="text-gov-neutral dark:text-slate-400 mt-1">Manage and monitor your submitted traffic violation reports via the national portal.</p>
+</div>
+<!-- Dashboard Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<div class="bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold uppercase tracking-widest text-gov-neutral">Total Reports</span>
+<span class="material-symbols-outlined text-gov-neutral">description</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white data-text">24</p>
+<div class="mt-2 h-1 w-full bg-slate-100 dark:bg-slate-800">
+<div class="h-1 bg-primary" style="width: 100%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold uppercase tracking-widest text-gov-neutral">Pending Review</span>
+<span class="material-symbols-outlined text-yellow-500">pending_actions</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white data-text">05</p>
+<div class="mt-2 h-1 w-full bg-slate-100 dark:bg-slate-800">
+<div class="h-1 bg-yellow-500" style="width: 20%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold uppercase tracking-widest text-gov-neutral">Approved Violations</span>
+<span class="material-symbols-outlined text-green-600">verified</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white data-text">16</p>
+<div class="mt-2 h-1 w-full bg-slate-100 dark:bg-slate-800">
+<div class="h-1 bg-green-600" style="width: 66%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold uppercase tracking-widest text-gov-neutral">Rejected Reports</span>
+<span class="material-symbols-outlined text-red-600">block</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white data-text">03</p>
+<div class="mt-2 h-1 w-full bg-slate-100 dark:bg-slate-800">
+<div class="h-1 bg-red-600" style="width: 12%"></div>
+</div>
+</div>
+</div>
+<!-- Reports Table -->
+<div class="bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-gov-border dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+<h3 class="font-semibold text-slate-900 dark:text-white font-display">Recent Activity</h3>
+<div class="flex gap-2">
+<button class="bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-700 px-3 py-1 text-xs font-semibold uppercase tracking-wider hover:bg-slate-50 transition-colors">Filter</button>
+<button class="bg-primary text-white px-3 py-1 text-xs font-semibold uppercase tracking-wider hover:bg-primary/90 transition-colors">Export CSV</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white dark:bg-slate-900 border-b border-gov-border dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-gov-neutral">Preview</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-gov-neutral">Violation Type</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-gov-neutral">Location</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-gov-neutral">Date Submitted</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-gov-neutral">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-gov-neutral text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gov-border dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="w-20 h-12 bg-slate-200 dark:bg-slate-700 border border-gov-border dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<img class="object-cover w-full h-full opacity-80" data-alt="Security camera footage of a car at a junction" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwz8PtHVGA5ZIacTVH-heqeZ3u8kLqFGY30lLy-Kxnf54GozpLnxS3o2811zHvzziYVHYM2QHtuqfTnxBSpQn_3TNkBE0Uq00YJFAZwOxBVVquw3Urja6kmxtlaRth-62JV0BWnFP_zHqq47JSVu0s5eptJE6ypaS5ynSfdrZ3ggAM38EGivQ2WRjE7MMZl5eXOqVoiN_7dLRNVFW6fLUzJKszJBHlSwgyfJGe3LcMh5jOz2fF1sQ0IZ-2vHTBtal23HwdWSo89Hc"/>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Running Red Light</td>
+<td class="px-6 py-4 text-gov-neutral dark:text-slate-400">Intersection of 5th &amp; Main</td>
+<td class="px-6 py-4 data-text text-sm">2023-11-24 14:32</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 border border-yellow-200 bg-yellow-50 text-yellow-800 text-[10px] font-bold uppercase tracking-wider">
+                                    Pending
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-sm font-medium">View Details</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="w-20 h-12 bg-slate-200 dark:bg-slate-700 border border-gov-border dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<img class="object-cover w-full h-full opacity-80" data-alt="CCTV grab showing an illegal turn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnHztyVE1LclY05dA4EkyOuq-Nt3ar82jpmohOaraHxNwfg1HDnfKZ-Xra5nEpuFHe0JcG_adaHgEC9AwJGfMuLEM63yEXMxqVTfo6aSQ5A3z-DWb7xF8EkkmqhUn7vou10qjpmCV_z0yT0B_0I2DPzCtzimW08b9fjq10iRK8xsD2wtOo8KiPGhFrhsZ8J6i8k_RXqxu1DgWCbH-RxKwhjvIRgNNt7tLqzkoE89tWGpxD_wvzyJf8CP7fAVh2280bF9pkPbKYliA"/>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Illegal U-Turn</td>
+<td class="px-6 py-4 text-gov-neutral dark:text-slate-400">Highway 101, Exit 4</td>
+<td class="px-6 py-4 data-text text-sm">2023-11-22 09:15</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 border border-green-200 bg-green-50 text-green-800 text-[10px] font-bold uppercase tracking-wider">
+                                    Approved
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-sm font-medium">View Details</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="w-20 h-12 bg-slate-200 dark:bg-slate-700 border border-gov-border dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<img class="object-cover w-full h-full opacity-80" data-alt="Blurred car speeding on a highway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9hWw4YGucOlxrTE_EqkoIDg9jHXljh2vK_l0VkGGf6oreVUxCtRZmvbmiwoI8wryQybPc351o5DdxAP2M6fjv9Ysq7JMI-KvfsO6tjx8DGaTZAPwYD7g9Xv-DIFaF0-Iwk8Z01_yT9A3KeAywhIPT2s04th6UkoG_yhrZMXP5qutVgUxZCOCHK23L77wnIJ0WdMym2ng3nu7D7SUthE9GnevTVlMPrx4I4pkeXgX3maScUDno3mra4rR0DCnseL2tn-lSfhzem9o"/>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Speeding</td>
+<td class="px-6 py-4 text-gov-neutral dark:text-slate-400">Broadway Ave, Downtown</td>
+<td class="px-6 py-4 data-text text-sm">2023-11-20 23:45</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 border border-red-200 bg-red-50 text-red-800 text-[10px] font-bold uppercase tracking-wider">
+                                    Rejected
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-sm font-medium">View Details</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="w-20 h-12 bg-slate-200 dark:bg-slate-700 border border-gov-border dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<img class="object-cover w-full h-full opacity-80" data-alt="Dashcam image of a car parking on pavement" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL527MOm59tPzNi1bO1xWsNXr21QP7fTcMNYWsNERmD36PsDM1_1nbO81qB94r5GjFQDCMo0AW25dgf2_QpkdQ23SQXOVbtrJCxdpobwWmExblrvzPdiZGbl9aNl0FVDiMQyb3LbwsPVNluDC9s1eAilpc0svmN1kefM9a4xPfWk2YEaOOqPRK8L-ZPE4whuJJJHQH3vVx1lqCz0gShRb6FXoO64H6_dK2RWt5Kel13L-u5ewFv1l6yxIJrdBjaPH82Z-fnofuLpQ"/>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Parking Violation</td>
+<td class="px-6 py-4 text-gov-neutral dark:text-slate-400">Oaks Boulevard</td>
+<td class="px-6 py-4 data-text text-sm">2023-11-18 12:04</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 border border-green-200 bg-green-50 text-green-800 text-[10px] font-bold uppercase tracking-wider">
+                                    Approved
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-sm font-medium">View Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-gov-border dark:border-slate-800 flex items-center justify-between">
+<span class="text-sm text-gov-neutral dark:text-slate-400">Showing 4 of 24 reports</span>
+<div class="flex gap-1">
+<button class="px-3 py-1 border border-gov-border dark:border-slate-700 hover:bg-white dark:hover:bg-slate-900 transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px] align-middle">chevron_left</span>
+</button>
+<button class="px-3 py-1 border border-gov-border dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-sm">1</button>
+<button class="px-3 py-1 border border-gov-border dark:border-slate-700 hover:bg-white dark:hover:bg-slate-900 text-sm">2</button>
+<button class="px-3 py-1 border border-gov-border dark:border-slate-700 hover:bg-white dark:hover:bg-slate-900 text-sm">3</button>
+<button class="px-3 py-1 border border-gov-border dark:border-slate-700 hover:bg-white dark:hover:bg-slate-900 transition-colors">
+<span class="material-symbols-outlined text-[18px] align-middle">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Footer -->
+<footer class="mt-12 py-8 border-t border-gov-border dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-sm text-gov-neutral dark:text-slate-500">
+                © 2023 Department of Transportation. Official Government Information System.
+            </div>
+<div class="flex gap-6 text-sm text-gov-neutral dark:text-slate-500">
+<a class="hover:text-primary underline decoration-primary/30" href="#">Privacy Policy</a>
+<a class="hover:text-primary underline decoration-primary/30" href="#">Terms of Service</a>
+<a class="hover:text-primary underline decoration-primary/30" href="#">Accessibility</a>
+</div>
+</footer>
+</main>
+</body></html>

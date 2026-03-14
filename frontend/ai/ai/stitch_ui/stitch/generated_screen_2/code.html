@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Government Vehicle Records Management</title>
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Roboto+Mono&amp;family=Source+Sans+Pro:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- BEGIN: Custom Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            admin: {
+              navy: '#1a2634',
+              steel: '#2C3E50',
+              accent: '#34495E',
+              border: '#3f4e5e'
+            }
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+            source: ['Source Sans Pro', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+<!-- END: Custom Configuration -->
+<style data-purpose="typography">
+    body { font-family: 'Source Sans Pro', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Inter', sans-serif; }
+    .data-font { font-family: 'Roboto Mono', monospace; }
+  </style>
+<style data-purpose="custom-styling">
+    /* High authority minimal styling */
+    .border-subtle { border-color: rgba(255, 255, 255, 0.1); }
+    .status-badge { @apply px-2 py-1 text-xs font-semibold rounded-none uppercase; }
+    .sidebar-link:hover { background-color: rgba(255, 255, 255, 0.05); }
+    .sidebar-link.active { background-color: #2C3E50; border-left: 4px solid #ffffff; }
+  </style>
+</head>
+<body class="bg-admin-navy text-white h-full flex overflow-hidden">
+<!-- BEGIN: Sidebar Navigation -->
+<aside class="w-64 bg-[#141d28] border-r border-admin-border flex flex-col shrink-0" data-purpose="sidebar">
+<div class="p-6 border-b border-admin-border">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-white flex items-center justify-center">
+<span class="text-admin-navy font-bold">GV</span>
+</div>
+<span class="font-inter font-bold tracking-tight text-lg uppercase">GovRecords</span>
+</div>
+</div>
+<nav class="flex-1 py-6">
+<ul class="space-y-1">
+<li>
+<a class="sidebar-link flex items-center px-6 py-3 text-gray-400" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Live Camera Feed
+          </a>
+</li>
+<li>
+<a class="sidebar-link flex items-center px-6 py-3 text-gray-400" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            User Reports
+          </a>
+</li>
+<li>
+<a class="sidebar-link active flex items-center px-6 py-3 text-white" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Number Plate Records
+          </a>
+</li>
+<li>
+<a class="sidebar-link flex items-center px-6 py-3 text-gray-400" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Violations Database
+          </a>
+</li>
+</ul>
+</nav>
+<div class="p-6 mt-auto border-t border-admin-border">
+<a class="sidebar-link flex items-center text-gray-400 px-2 py-2 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Logout
+      </a>
+</div>
+</aside>
+<!-- END: Sidebar Navigation -->
+<!-- BEGIN: Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden" data-purpose="main-layout">
+<!-- BEGIN: Top Navigation Bar -->
+<header class="h-16 border-b border-admin-border bg-admin-navy flex items-center justify-between px-8 shrink-0" data-purpose="top-navbar">
+<div class="flex-1 max-w-xl">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</span>
+<input class="w-full bg-[#2C3E50]/30 border border-admin-border pl-10 pr-4 py-2 text-sm focus:ring-0 focus:border-white transition-all text-white placeholder-gray-500" placeholder="Search vehicle number (e.g. ABC-1234)" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Notification Icon -->
+<button class="relative text-gray-400 hover:text-white" data-purpose="notifications-toggle">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<!-- Admin Profile -->
+<div class="flex items-center gap-3 border-l border-admin-border pl-6">
+<div class="text-right">
+<p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Administrator</p>
+<p class="text-sm font-medium">Chief Officer Marcus</p>
+</div>
+<div class="w-10 h-10 bg-admin-steel border border-admin-border flex items-center justify-center overflow-hidden">
+<img alt="Admin Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9wnZcOEXjl8KhxNVE-mpE0b6IKAiu4gNe-YtKQSfVduDed5JzUixE8EZIALlZSCgQ8fCz-X_k6ogrmOUiGFiEC8ZAS31cClQr2qn18FZB3uayxpw6nxwxNvJZL494g1CpIlpW1fepqdcPz2koWRdpg5gxaqT2kqH-FM0FUGRPUfs1jb6Ywq9Vcbtcs_UWfnafcxNbOEay-8KyRIvTibtWbmBxCfH2ambPnNR426zHeOqFaqQif4Kaehl77x3PvqyxUQA-gxnuftk"/>
+</div>
+</div>
+</div>
+</header>
+<!-- END: Top Navigation Bar -->
+<!-- BEGIN: Data Section -->
+<section class="flex-1 p-8 overflow-y-auto" data-purpose="content-area">
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h1 class="text-2xl font-bold tracking-tight">Number Plate Records</h1>
+<p class="text-gray-400 mt-1">Central Government Database - Real-time Management System</p>
+</div>
+<div class="text-right text-sm text-gray-500 font-mono">
+          Last Database Update: 2023-10-27 14:32:01
+        </div>
+</div>
+<!-- BEGIN: Records Table -->
+<div class="bg-[#141d28] border border-admin-border overflow-hidden">
+<table class="w-full text-left border-collapse" id="records-table">
+<thead>
+<tr class="bg-admin-steel/50 border-b border-admin-border text-xs uppercase tracking-widest text-gray-400">
+<th class="px-6 py-4 font-semibold">Vehicle Number</th>
+<th class="px-6 py-4 font-semibold">Owner Name</th>
+<th class="px-6 py-4 font-semibold text-center">Violation Count</th>
+<th class="px-6 py-4 font-semibold">Last Violation Date</th>
+<th class="px-6 py-4 font-semibold">Status</th>
+<th class="px-6 py-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-admin-border">
+<!-- Row 1 -->
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 data-font text-white font-semibold">GP-7821-XM</td>
+<td class="px-6 py-4 text-gray-300">Jonathan Arbuckle</td>
+<td class="px-6 py-4 text-center text-red-400 font-bold">12</td>
+<td class="px-6 py-4 text-gray-400 data-font">2023-10-25</td>
+<td class="px-6 py-4">
+<span class="status-badge bg-red-900/40 text-red-400 border border-red-900">Repeated Violator</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-xs font-bold underline hover:text-white text-gray-500">VIEW CASE</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 data-font text-white font-semibold">BT-9902-QL</td>
+<td class="px-6 py-4 text-gray-300">Eleanor Vance</td>
+<td class="px-6 py-4 text-center text-gray-400 font-bold">0</td>
+<td class="px-6 py-4 text-gray-500 data-font">N/A</td>
+<td class="px-6 py-4">
+<span class="status-badge bg-green-900/40 text-green-400 border border-green-900">Clear</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-xs font-bold underline hover:text-white text-gray-500">VIEW CASE</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 data-font text-white font-semibold">NY-4423-ZP</td>
+<td class="px-6 py-4 text-gray-300">Dominic Cobb</td>
+<td class="px-6 py-4 text-center text-yellow-400 font-bold">3</td>
+<td class="px-6 py-4 text-gray-400 data-font">2023-09-12</td>
+<td class="px-6 py-4">
+<span class="status-badge bg-yellow-900/40 text-yellow-400 border border-yellow-900">Under Investigation</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-xs font-bold underline hover:text-white text-gray-500">VIEW CASE</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 data-font text-white font-semibold">WA-1100-AB</td>
+<td class="px-6 py-4 text-gray-300">Sarah Jenkins</td>
+<td class="px-6 py-4 text-center text-gray-400 font-bold">0</td>
+<td class="px-6 py-4 text-gray-500 data-font">N/A</td>
+<td class="px-6 py-4">
+<span class="status-badge bg-green-900/40 text-green-400 border border-green-900">Clear</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-xs font-bold underline hover:text-white text-gray-500">VIEW CASE</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 data-font text-white font-semibold">TX-5512-KL</td>
+<td class="px-6 py-4 text-gray-300">Marcus Wright</td>
+<td class="px-6 py-4 text-center text-red-400 font-bold">7</td>
+<td class="px-6 py-4 text-gray-400 data-font">2023-10-26</td>
+<td class="px-6 py-4">
+<span class="status-badge bg-red-900/40 text-red-400 border border-red-900">Repeated Violator</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-xs font-bold underline hover:text-white text-gray-500">VIEW CASE</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- END: Records Table -->
+<!-- BEGIN: Bottom Controls -->
+<div class="mt-8 flex items-center justify-between" data-purpose="footer-actions">
+<div>
+<button class="bg-white text-admin-navy px-6 py-2 text-sm font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors shadow-sm">
+            Print Records
+          </button>
+</div>
+<nav class="flex items-center gap-1" data-purpose="pagination">
+<button class="w-10 h-10 flex items-center justify-center border border-admin-border text-gray-500 hover:text-white hover:border-white transition-all">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button class="w-10 h-10 flex items-center justify-center border border-white text-white font-bold text-sm bg-admin-steel">1</button>
+<button class="w-10 h-10 flex items-center justify-center border border-admin-border text-gray-500 hover:text-white hover:border-white transition-all text-sm">2</button>
+<button class="w-10 h-10 flex items-center justify-center border border-admin-border text-gray-500 hover:text-white hover:border-white transition-all text-sm">3</button>
+<span class="px-2 text-gray-600">...</span>
+<button class="w-10 h-10 flex items-center justify-center border border-admin-border text-gray-500 hover:text-white hover:border-white transition-all text-sm">14</button>
+<button class="w-10 h-10 flex items-center justify-center border border-admin-border text-gray-500 hover:text-white hover:border-white transition-all">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</nav>
+</div>
+<!-- END: Bottom Controls -->
+</section>
+<!-- END: Data Section -->
+<!-- BEGIN: Footer -->
+<footer class="px-8 py-4 bg-[#141d28] border-t border-admin-border text-[10px] text-gray-600 uppercase tracking-widest flex justify-between">
+<span>Unauthorized access is strictly prohibited by law</span>
+<span>System V4.2.0-STABLE | © 2023 Department of Motor Vehicles</span>
+</footer>
+<!-- END: Footer -->
+</main>
+<!-- END: Main Content Area -->
+</body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GovReport - Traffic Violation System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600&family=Roboto+Mono&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+      tailwind.config = {
+          darkMode: "class",
+          theme: {
+              extend: {
+                  colors: {
+                      "primary": "#00f2ff", // Ice Blue
+                      "primary-dark": "#00b8cc",
+                      "background-light": "#050505", // Deep Black
+                      "background-dark": "#000000",
+                      "surface": "#111111",
+                      "ice-blue": "#add8e6",
+                      "gov-neutral": "#94a3b8",
+                      "gov-border": "#1e293b"
+                  },
+                  fontFamily: {
+                      "display": ["IBM Plex Sans", "Inter", "sans-serif"],
+                      "body": ["Source Sans Pro", "sans-serif"],
+                      "data": ["Roboto Mono", "monospace"]
+                  },
+                  borderRadius: {
+                      "DEFAULT": "4px",
+                      "lg": "8px",
+                      "xl": "12px",
+                      "full": "9999px"
+                  },
+                  backgroundImage: {
+                      'gradient-ice': 'linear-gradient(135deg, #00f2ff 0%, #0072ff 100%)',
+                      'gradient-dark': 'linear-gradient(180deg, #111111 0%, #050505 100%)',
+                  }
+              },
+          },
+      }
+    </script>
+    <style>
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+      .gradient-btn {
+        background: linear-gradient(135deg, #00f2ff 0%, #0072ff 100%);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .gradient-btn:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(0, 242, 255, 0.4);
+      }
+      .glass-panel {
+        background: rgba(17, 17, 17, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      body {
+        background-color: #050505;
+        color: #f8fafc;
+      }
+      .ice-text-gradient {
+        background: linear-gradient(135deg, #fff 0%, #add8e6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+ultralytics
+opencv-python
+flask
+flask-cors
+easyocr
+roboflow
+kagglehub
+filterpy
+numpy
+pandas
+matplotlib
+torch
+torchvision
+torchaudio
+pip install deep-sort-realtime

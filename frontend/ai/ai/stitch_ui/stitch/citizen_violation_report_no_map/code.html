@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GovReport | Citizen Traffic Violation Reporting</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Sans+Pro:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4F6BED",
+                        "background-light": "#f8f9fc",
+                        "background-dark": "#1a1c23",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "IBM Plex Sans", "sans-serif"],
+                        "body": ["Source Sans Pro", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-display {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center bg-primary p-1.5 rounded text-white">
+<span class="material-symbols-outlined text-xl">gavel</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold tracking-tight">GovReport</h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-center">
+<div class="flex items-center gap-8">
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-primary border-b-2 border-primary py-5 text-sm font-semibold" href="#">Upload Report</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Profile</a>
+</div>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-lg">logout</span>
+                            Logout
+                        </button>
+<div class="size-9 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border border-slate-200 dark:border-slate-700">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Professional headshot of a government employee" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIz_W3qPHGjZSzH1lzKXf6zcCX6zt_2yqjT4DouJairbqrB4_Lgbow5ktpPRbbjj2wEDfQ6pOZYSfbpkZodfq8qQvBKtX5vKTuIyEH_i22y7FelyayYQ0_Mm-YF9V7HzTwRKU9W_JQMmL-aY_DbGERTmBZLhvibEBbBFJei2tTHXRBkUcuRF5xPXE47GXjr3C0EU6g4-vO8lf9dhxLkGHra9AzPAYA3LGtZWveF17gNYQ4_ncLl6LUazkvbQ1htHsJPH5jmdvctyU"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 max-w-4xl mx-auto w-full px-4 py-12">
+<div class="mb-10 text-center">
+<h1 class="text-3xl font-bold text-slate-900 dark:text-white mb-3">Report a Traffic Violation</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg">Your report helps improve public safety. Please provide clear evidence of the incident.</p>
+</div>
+<!-- Upload Section -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm overflow-hidden mb-8">
+<div class="p-8">
+<div class="group relative flex flex-col items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl bg-slate-50/50 dark:bg-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all p-12 cursor-pointer">
+<div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-full mb-4">
+<span class="material-symbols-outlined text-4xl text-primary">cloud_upload</span>
+</div>
+<div class="text-center">
+<p class="text-lg font-semibold text-slate-900 dark:text-white mb-1">Drag and drop violation video here</p>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Supported formats: MP4, MOV. Max file size 500MB.</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded font-bold text-sm tracking-wide transition-all shadow-sm">
+                            Browse Files
+                        </button>
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+<div class="mt-6 flex items-start gap-3 p-4 bg-primary/5 dark:bg-primary/10 border border-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary text-xl">info</span>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+<strong class="text-primary">Important:</strong> Ensure vehicle number plates are clearly visible for faster processing. Reports without legible evidence may be automatically rejected.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Form Details -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm">
+<div class="p-8">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">assignment</span>
+                        Incident Details
+                    </h2>
+<div class="space-y-6">
+<!-- AI Violation Category -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Detected Violation</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary text-lg">auto_awesome</span>
+</div>
+<select class="block w-full pl-10 pr-10 py-2.5 text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary transition-colors appearance-none">
+<option value="speeding">Speeding Violation</option>
+<option selected="" value="redlight">Running Red Light</option>
+<option value="lane">Illegal Lane Change</option>
+<option value="phone">Mobile Device Usage</option>
+<option value="other">Other Violation</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+<span class="material-symbols-outlined text-slate-400">expand_more</span>
+</div>
+</div>
+<p class="mt-1.5 text-xs text-slate-400 italic">AI detected violation type. You can modify if needed.</p>
+</div>
+<!-- Location -->
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Location</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-lg">location_on</span>
+</div>
+<input class="block w-full pl-10 py-2.5 text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary transition-colors" placeholder="Enter location or street name" type="text"/>
+</div>
+</div>
+</div>
+<!-- Description Field -->
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Detailed Description</label>
+<textarea class="block w-full px-4 py-3 text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary transition-colors resize-none" placeholder="Provide additional context about the violation (e.g. car make, weather conditions)..." rows="4"></textarea>
+</div>
+<!-- Map Preview (Placeholder) -->
+</div>
+<!-- Actions -->
+<div class="mt-10 flex items-center justify-end gap-4 pt-8 border-t border-slate-100 dark:border-slate-800">
+<button class="px-6 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors">
+                            Cancel
+                        </button>
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-2.5 rounded font-bold text-sm tracking-wide transition-all shadow-md flex items-center gap-2">
+                            Submit Report
+                            <span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Meta -->
+<div class="mt-8 text-center text-slate-400 dark:text-slate-500 text-sm">
+<p>Public reporting system ID: GR-4429-01. All data is encrypted and handled according to privacy regulations.</p>
+<div class="mt-4 flex justify-center gap-6">
+<a class="hover:text-primary transition-colors underline underline-offset-4" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors underline underline-offset-4" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors underline underline-offset-4" href="#">Legal Notice</a>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,41 @@
+# Large model files
+*.pt
+*.pth
+*.weights
+
+# Videos
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# External libraries
+node_modules/
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+ai_log.txt
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+.next/
+.server/
+.turbo/
+out/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
